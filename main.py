@@ -2,67 +2,70 @@ from pokemon import lista_pokemon               #ejercicio 1
 
 #---------------------------------------------------------------------------------------------------------------------------------------------
 
-for i in range(len(lista_pokemon)):             #ejercicio 2
+def mostrar_pokemon():                           #ejercicio 2
+    for i in range(len(lista_pokemon)):            
 
-    print("Nombre:", lista_pokemon[i][0])
-    print("Tipo:", lista_pokemon[i][1])
-    print("Altura:", lista_pokemon[i][2])
-    print("Peso:", lista_pokemon[i][3])
-    print("Nivel:", lista_pokemon[i][4])
-    print("Fuerza:", lista_pokemon[i][5])
-    print("Region:", lista_pokemon[i][6])
+        print("Nombre:", lista_pokemon[i][0])
+        print("Tipo:", lista_pokemon[i][1])
+        print("Altura:", lista_pokemon[i][2])
+        print("Peso:", lista_pokemon[i][3])
+        print("Nivel:", lista_pokemon[i][4])
+        print("Fuerza:", lista_pokemon[i][5])
+        print("Region:", lista_pokemon[i][6])
 
-    print()
+        print()
 
 #--------------------------------------------------------------------------------------------------------------------------------------------
 
-nombre = input("Ingrese nombre: ")               #ejercicio 3
+def agregar_pokemon():                            #ejercicio 3
 
-while nombre == "":
+    nombre = input("Ingrese nombre: ")
 
-    nombre = input("Error. Ingrese nombre: ")
+    while nombre == "":
 
-tipo = input("Ingrese tipo: ")
+        nombre = input("Error. Ingrese nombre: ")
 
-while tipo == "":
+    tipo = input("Ingrese tipo: ")
 
-    tipo = input("Error. Ingrese tipo: ")
+    while tipo == "":
 
-altura = float(input("Ingrese altura: "))
+        tipo = input("Error. Ingrese tipo: ")
 
-while altura <= 0:
+    altura = float(input("Ingrese altura: "))
 
-    altura = float(input("Error. Ingrese altura mayor a 0: "))
+    while altura <= 0:
 
-peso = float(input("Ingrese peso: "))
+        altura = float(input("Error. Ingrese altura mayor a 0: "))
 
-while peso <= 0:
+    peso = float(input("Ingrese peso: "))
 
-    peso = float(input("Error. Ingrese peso mayor a 0: "))
+    while peso <= 0:
 
-nivel = int(input("Ingrese nivel: "))
+        peso = float(input("Error. Ingrese peso mayor a 0: "))
 
-while nivel <= 0:
+    nivel = int(input("Ingrese nivel: "))
 
-    nivel = int(input("Error. Ingrese nivel mayor a 0: "))
+    while nivel <= 0:
 
-fuerza_ataque = int(input("Ingrese fuerza de ataque: "))
+        nivel = int(input("Error. Ingrese nivel mayor a 0: "))
 
-while fuerza_ataque <= 0:
+    fuerza_ataque = int(input("Ingrese fuerza de ataque: "))
 
-    fuerza_ataque = int(input("Error. Ingrese fuerza mayor a 0: "))
+    while fuerza_ataque <= 0:
 
-region = input("Ingrese region (Kanto, Sinnoh, Hoenn): ")
+        fuerza_ataque = int(input("Error. Ingrese fuerza mayor a 0: "))
 
-while region != "Johto" and region != "Kanto" and region != "Sinnoh" and region != "Hoenn":
+    region = input("Ingrese region (Johto, Kanto, Sinnoh, Hoenn): ")
 
-    region = input("Error. Ingrese region valida: ")
+    while region != "Johto" and region != "Kanto" and region != "Sinnoh" and region != "Hoenn":
 
-nuevo_pokemon = [nombre, tipo, altura, peso, nivel, fuerza_ataque, region]
+        region = input("Error. Ingrese region valida: ")
 
-lista_pokemon.append(nuevo_pokemon)
+    nuevo_pokemon = [nombre, tipo, altura, peso, nivel, fuerza_ataque, region]
 
-print("Pokemon agregado correctamente")
+    lista_pokemon.append(nuevo_pokemon)
+
+    print("Pokemon agregado correctamente")
 
 #--------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -195,3 +198,46 @@ def listar_por_region():                              #ejercicio 8
     if pokemon_encontrado == False:
 
         print("No se encontraron pokemones de esa region")
+
+
+
+opcion = 0
+
+while opcion != 8:
+
+    print("1- Mostrar pokemones")
+    print("2- Agregar pokemon")
+    print("3- Eliminar pokemon")
+    print("4- Ordenar pokemones")
+    print("5- Pokemon de agua mas pesado")
+    print("6- Pokemon mas fuerte")
+    print("7- Listar pokemones por region")
+    print("8- Salir")
+
+    opcion = int(input("Ingrese una opcion: "))
+
+    match opcion:
+
+        case 1:
+            mostrar_pokemon()
+
+        case 2:
+            agregar_pokemon()
+
+        case 3:
+            eliminar_pokemon()
+
+        case 4:
+            ordenar_pokemon()
+
+        case 5:
+            pokemon_agua_mas_pesado()
+
+        case 6:
+            pokemon_mas_fuerte()
+
+        case 7:
+            listar_por_region()
+
+        case 8:
+            print("Saliendo del programa")
